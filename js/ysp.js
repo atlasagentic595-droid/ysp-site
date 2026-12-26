@@ -217,11 +217,11 @@
     $$('[data-ann-venue]', ann).forEach(function (el) { el.addEventListener('click', function (e) { e.preventDefault(); closeAnn(); setTimeout(function () { openVenue(); }, 60); }); });
     window.addEventListener('resize', function () { if (ann.open && ctx) size(); });
     // once per visit, a moment after the logo intro finishes
-    // every time the site loads (skipped only when a link points straight at the venue or the form)
+    // 30 seconds after landing (Shahab, Dec 18), skipped only when a link points straight at the venue or the form)
     if (location.hash !== '#venue' && location.hash !== '#partner') setTimeout(function () {
       if (venue && venue.open) return;
       openAnn();
-    }, seen ? 2600 : 4300);
+    }, 30000);
   })();
 
   /* ---------- contact form (Google Sheet via Apps Script) ---------- */

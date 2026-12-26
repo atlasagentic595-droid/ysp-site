@@ -232,7 +232,7 @@ body.lock { overflow: hidden; }
 .venue-cta { margin-top: 32px; }
 @media (max-width: 860px) {
   .venue[open] { display: block; }
-  .venue-bg { position: relative; width: 100%; height: 30vh; min-height: 200px; clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%); object-position: 50% 22%; }
+  .venue-bg { position: relative; width: 100%; height: 30vh; min-height: 200px; clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%); object-position: 50% 42%; }
   .venue-facts { max-width: none; }
   .venue-in { width: 100%; padding: 22px var(--gutter) 40px; }
   .venue-x { top: 12px; right: 12px; }
@@ -521,3 +521,46 @@ html.loaded .ld-flash { animation: none; }
 .ld-tag { opacity: 0; animation: ldTag calc(var(--k) * .9s) ease calc(var(--k) * 1.35s) forwards; }
 @keyframes ldTag { from { opacity: 0; letter-spacing: .5em; } to { opacity: 1; letter-spacing: .34em; } }
 @media (max-width: 520px) { @keyframes ldTag { from { opacity: 0; } to { opacity: 1; } } }
+
+/* phones: photo fills the top of the screen, headline and buttons sit below it (Shahab, 2026-12-17) */
+@media (max-width: 860px) {
+  .hero { height: auto; min-height: 100svh; padding: 52svh 0 64px; }
+  .hero-bg { inset: 0 0 auto 0; height: 62svh; }
+  .hero-bg img { object-position: 50% 40%; }
+  .hero::before { bottom: auto; height: 62svh; background: linear-gradient(180deg, rgba(0,0,0,.5) 0, rgba(0,0,0,0) 18%, rgba(0,0,0,0) 62%, #000 100%); }
+}
+/* partner form stays hidden until "Partner with us" is tapped (Shahab, 2026-12-17) */
+.partner-sec[hidden] { display: none !important; }
+
+/* ESPN globe photos sit to the upper right on computers (Shahab, Dec 18) */
+@media (min-width: 861px) {
+  .hero-bg img:nth-child(3) { object-position: 50% 64%; }
+  .hero-bg img:nth-child(4) { object-position: 4% 20%; }
+}
+
+/* Phones: zoom the tall globe photo so the globe fills the top, not the palms (Shahab, Dec 18) */
+@media (max-width: 860px) {
+  .hero-bg { overflow: hidden; }
+  .hero-bg img:nth-child(3), .hero-bg img:nth-child(3).on { transform: scale(1.7); transform-origin: 50% 40%; object-position: 50% 40%; }
+}
+
+/* Event emblem beside the headline on phones (Shahab, Dec 18) */
+.hero-emblem { display: none; }
+@media (max-width: 860px) {
+  .hero-emblem { display: block; float: right; width: 22%; max-width: 96px; height: auto; margin: 2px 0 6px 10px; filter: drop-shadow(0 4px 14px rgba(0,0,0,.5)); }
+  .hero-ctas { clear: both; }
+  .hero-h .ln:nth-child(2) > span { white-space: nowrap; }
+}
+
+/* Info pop-up: venue photo shown whole beside the text, like the team application and ref pages (Shahab, Dec 18) */
+@media (min-width: 861px) {
+  .venue-bg { position: fixed; inset: auto; top: 50%; right: 3vw; left: auto; bottom: auto; transform: translateY(-50%) !important; animation: none !important; width: 44vw; max-width: 720px; height: auto; aspect-ratio: 1600 / 1060; object-fit: contain; clip-path: none; opacity: 1; filter: none; border-radius: 6px; box-shadow: 0 20px 60px rgba(0,0,0,.6); -webkit-mask-image: none; mask-image: none; }
+  .venue-in > * { max-width: min(46vw, 680px); }
+  .venue-h { font-size: clamp(40px, 4.6vw, 76px); }
+  .venue-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .venue-facts li:nth-child(3) { padding-left: 0; border-left: 0; }
+  .venue-facts li { padding-bottom: 14px; }
+}
+@media (max-width: 860px) {
+  .venue-bg { position: relative; inset: auto; top: auto; right: auto; transform: none; width: 100%; height: auto; min-height: 0; aspect-ratio: 1600 / 1060; object-fit: contain; clip-path: none; opacity: 1; filter: none; }
+}
